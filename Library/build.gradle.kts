@@ -42,7 +42,7 @@ afterEvaluate {
                 artifactId = "Library"
                 version = project.version.toString()
                     .takeIf { it != "unspecified" }
-                    ?: "1.0.1"
+                    ?: "1.0.2"
             }
         }
     }
