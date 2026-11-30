@@ -37,9 +37,12 @@ afterEvaluate {
         publications {
             create<MavenPublication>("release") {
                 from(components["release"])
-                groupId = "com.github.JialeiZhu2003"
+                // JitPack 会用 -Pgroup / -Pversion 注入；本地构建时有兜底值
+                groupId = project.group.toString().ifEmpty { "com.github.JialeiZhu2003" }
                 artifactId = "Library"
-                version = "1.0.1"
+                version = project.version.toString()
+                    .takeIf { it != "unspecified" }
+                    ?: "1.0.1"
             }
         }
     }
